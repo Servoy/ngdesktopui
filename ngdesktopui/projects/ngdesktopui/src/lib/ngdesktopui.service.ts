@@ -126,10 +126,12 @@ export class NGDesktopUIService {
             if (template.submenu != null && template.submenu.length > 0) {
                 template.submenu = this.resetDevToolWindow(template.submenu);
             } else if (template.label != null && template.label.includes('Detach Developer')) {
-                template.click = function() {
+                // arrow function: 'this' must be the service (a plain function got the menu item as 'this'
+                // and also referenced a non existing 'this.win', so the click always threw)
+                template.click = () => {
                     const devTools = new this.remote.BrowserWindow();
                     this.window.webContents.setDevToolsWebContents(devTools.webContents);
-                    this.win.webContents.openDevTools({mode: 'detach'});
+                    this.window.webContents.openDevTools({mode: 'detach'});
                 };
                 break;
             }

@@ -1,9 +1,9 @@
 {
-  "name": "@servoy/ngdesktopui",
-  "version": "2026.9.1",
-  "dependencies": {
-    "tslib": "*"
+  "exports": {
+    ".": "./src/public-api.ts"
   },
+  "name": "@servoy/ngdesktopui",
+  "version": "2026.9.1-pre",
   "license": "MIT",
   "repository": {
     "type": "git",
